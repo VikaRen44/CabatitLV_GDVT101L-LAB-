@@ -1,0 +1,311 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{4AD1F0CF-6940-0E90-6C8A-C8A33734CF4E}|Assembly-CSharp.csproj|C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\assets\\scripts\\gameoverui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4AD1F0CF-6940-0E90-6C8A-C8A33734CF4E}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\gameoverui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|c:\\users\\shins\\onedrive\\desktop\\gamedesign\\gamedesign_project\\assets\\scripts\\levelsystem\\gameoverui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:assets\\scripts\\levelsystem\\gameoverui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4AD1F0CF-6940-0E90-6C8A-C8A33734CF4E}|Assembly-CSharp.csproj|C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\assets\\scripts\\playerhealthsystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4AD1F0CF-6940-0E90-6C8A-C8A33734CF4E}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\playerhealthsystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4AD1F0CF-6940-0E90-6C8A-C8A33734CF4E}|Assembly-CSharp.csproj|C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\assets\\scripts\\levelsystem\\levelbannerui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4AD1F0CF-6940-0E90-6C8A-C8A33734CF4E}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\levelsystem\\levelbannerui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4AD1F0CF-6940-0E90-6C8A-C8A33734CF4E}|Assembly-CSharp.csproj|C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\assets\\scripts\\levelsystem\\levelsystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4AD1F0CF-6940-0E90-6C8A-C8A33734CF4E}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\levelsystem\\levelsystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4AD1F0CF-6940-0E90-6C8A-C8A33734CF4E}|Assembly-CSharp.csproj|C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\assets\\scripts\\coincounter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4AD1F0CF-6940-0E90-6C8A-C8A33734CF4E}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\coincounter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4AD1F0CF-6940-0E90-6C8A-C8A33734CF4E}|Assembly-CSharp.csproj|C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\assets\\scripts\\npcdamage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4AD1F0CF-6940-0E90-6C8A-C8A33734CF4E}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\npcdamage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4AD1F0CF-6940-0E90-6C8A-C8A33734CF4E}|Assembly-CSharp.csproj|C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\assets\\scripts\\coincollect.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4AD1F0CF-6940-0E90-6C8A-C8A33734CF4E}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\coincollect.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4AD1F0CF-6940-0E90-6C8A-C8A33734CF4E}|Assembly-CSharp.csproj|C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\assets\\scripts\\coinspawner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4AD1F0CF-6940-0E90-6C8A-C8A33734CF4E}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\coinspawner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4AD1F0CF-6940-0E90-6C8A-C8A33734CF4E}|Assembly-CSharp.csproj|C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\assets\\scripts\\medkitcollect.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4AD1F0CF-6940-0E90-6C8A-C8A33734CF4E}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\medkitcollect.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4AD1F0CF-6940-0E90-6C8A-C8A33734CF4E}|Assembly-CSharp.csproj|C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\assets\\scripts\\chasenpc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4AD1F0CF-6940-0E90-6C8A-C8A33734CF4E}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\chasenpc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4AD1F0CF-6940-0E90-6C8A-C8A33734CF4E}|Assembly-CSharp.csproj|C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\assets\\scripts\\heartbargenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4AD1F0CF-6940-0E90-6C8A-C8A33734CF4E}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\heartbargenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\Assets\\Scripts\\SimpleChaseAI.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Scripts\\SimpleChaseAI.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4AD1F0CF-6940-0E90-6C8A-C8A33734CF4E}|Assembly-CSharp.csproj|C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\assets\\scripts\\fogcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4AD1F0CF-6940-0E90-6C8A-C8A33734CF4E}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\fogcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4AD1F0CF-6940-0E90-6C8A-C8A33734CF4E}|Assembly-CSharp.csproj|C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\assets\\scripts\\sfxplayer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4AD1F0CF-6940-0E90-6C8A-C8A33734CF4E}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\sfxplayer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4AD1F0CF-6940-0E90-6C8A-C8A33734CF4E}|Assembly-CSharp.csproj|C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\assets\\scripts\\hoverspin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4AD1F0CF-6940-0E90-6C8A-C8A33734CF4E}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\hoverspin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4AD1F0CF-6940-0E90-6C8A-C8A33734CF4E}|Assembly-CSharp.csproj|C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\assets\\scripts\\camerafollow.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4AD1F0CF-6940-0E90-6C8A-C8A33734CF4E}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\camerafollow.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4AD1F0CF-6940-0E90-6C8A-C8A33734CF4E}|Assembly-CSharp.csproj|C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\assets\\scripts\\playermovement.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4AD1F0CF-6940-0E90-6C8A-C8A33734CF4E}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\playermovement.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "GameOverUI.cs",
+              "DocumentMoniker": "C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\Assets\\Scripts\\LevelSystem\\GameOverUI.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\LevelSystem\\GameOverUI.cs",
+              "ToolTip": "C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\Assets\\Scripts\\LevelSystem\\GameOverUI.cs",
+              "RelativeToolTip": "Assets\\Scripts\\LevelSystem\\GameOverUI.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-27T03:36:21.786Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "LevelBannerUI.cs",
+              "DocumentMoniker": "C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\Assets\\Scripts\\LevelSystem\\LevelBannerUI.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\LevelSystem\\LevelBannerUI.cs",
+              "ToolTip": "C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\Assets\\Scripts\\LevelSystem\\LevelBannerUI.cs",
+              "RelativeToolTip": "Assets\\Scripts\\LevelSystem\\LevelBannerUI.cs",
+              "ViewState": "AgIAAKMAAAAAAAAAAAAAwM0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-27T03:11:26.508Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "LevelSystem.cs",
+              "DocumentMoniker": "C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\Assets\\Scripts\\LevelSystem\\LevelSystem.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\LevelSystem\\LevelSystem.cs",
+              "ToolTip": "C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\Assets\\Scripts\\LevelSystem\\LevelSystem.cs",
+              "RelativeToolTip": "Assets\\Scripts\\LevelSystem\\LevelSystem.cs",
+              "ViewState": "AgIAAHEAAAAAAAAAAAAIwJsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-27T03:11:20.187Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "MedKitCollect.cs",
+              "DocumentMoniker": "C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\Assets\\Scripts\\MedKitCollect.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\MedKitCollect.cs",
+              "ToolTip": "C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\Assets\\Scripts\\MedKitCollect.cs",
+              "RelativeToolTip": "Assets\\Scripts\\MedKitCollect.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAiwDkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-08T14:39:43.561Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "ChaseNPC.cs",
+              "DocumentMoniker": "C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\Assets\\Scripts\\ChaseNPC.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\ChaseNPC.cs",
+              "ToolTip": "C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\Assets\\Scripts\\ChaseNPC.cs",
+              "RelativeToolTip": "Assets\\Scripts\\ChaseNPC.cs",
+              "ViewState": "AgIAAB4CAAAAAAAAAAAkwEYCAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-08T06:11:42.418Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "GameOverUI.cs",
+              "DocumentMoniker": "C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\Assets\\Scripts\\GameOverUI.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\GameOverUI.cs",
+              "ToolTip": "C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\Assets\\Scripts\\GameOverUI.cs",
+              "RelativeToolTip": "Assets\\Scripts\\GameOverUI.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-06T08:16:36.935Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "PlayerHealthSystem.cs",
+              "DocumentMoniker": "C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\Assets\\Scripts\\PlayerHealthSystem.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\PlayerHealthSystem.cs",
+              "ToolTip": "C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\Assets\\Scripts\\PlayerHealthSystem.cs",
+              "RelativeToolTip": "Assets\\Scripts\\PlayerHealthSystem.cs",
+              "ViewState": "AgIAAJUAAAAAAAAAAAAswL4AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-06T07:43:54.499Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "HeartBarGenerator.cs",
+              "DocumentMoniker": "C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\Assets\\Scripts\\HeartBarGenerator.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\HeartBarGenerator.cs",
+              "ToolTip": "C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\Assets\\Scripts\\HeartBarGenerator.cs",
+              "RelativeToolTip": "Assets\\Scripts\\HeartBarGenerator.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-06T07:42:35.684Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "NPCDamage.cs",
+              "DocumentMoniker": "C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\Assets\\Scripts\\NPCDamage.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\NPCDamage.cs",
+              "ToolTip": "C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\Assets\\Scripts\\NPCDamage.cs",
+              "RelativeToolTip": "Assets\\Scripts\\NPCDamage.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-06T07:34:43.01Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "SimpleChaseAI.cs",
+              "DocumentMoniker": "C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\Assets\\Scripts\\SimpleChaseAI.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\SimpleChaseAI.cs",
+              "ToolTip": "C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\Assets\\Scripts\\SimpleChaseAI.cs",
+              "RelativeToolTip": "Assets\\Scripts\\SimpleChaseAI.cs",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAYwEQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-06T06:45:16.783Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "FogController.cs",
+              "DocumentMoniker": "C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\Assets\\Scripts\\FogController.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\FogController.cs",
+              "ToolTip": "C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\Assets\\Scripts\\FogController.cs",
+              "RelativeToolTip": "Assets\\Scripts\\FogController.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAAUwDwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-06T05:07:53.698Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "CoinCounter.cs",
+              "DocumentMoniker": "C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\Assets\\Scripts\\CoinCounter.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\CoinCounter.cs",
+              "ToolTip": "C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\Assets\\Scripts\\CoinCounter.cs",
+              "RelativeToolTip": "Assets\\Scripts\\CoinCounter.cs",
+              "ViewState": "AgIAAGcAAAAAAAAAAAAAwJEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-06T04:47:59.095Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "SfxPlayer.cs",
+              "DocumentMoniker": "C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\Assets\\Scripts\\SfxPlayer.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\SfxPlayer.cs",
+              "ToolTip": "C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\Assets\\Scripts\\SfxPlayer.cs",
+              "RelativeToolTip": "Assets\\Scripts\\SfxPlayer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-06T04:46:59.861Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Coincollect.cs",
+              "DocumentMoniker": "C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\Assets\\Scripts\\Coincollect.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Coincollect.cs",
+              "ToolTip": "C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\Assets\\Scripts\\Coincollect.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Coincollect.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-06T04:35:30.657Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "HoverSpin.cs",
+              "DocumentMoniker": "C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\Assets\\Scripts\\HoverSpin.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\HoverSpin.cs",
+              "ToolTip": "C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\Assets\\Scripts\\HoverSpin.cs",
+              "RelativeToolTip": "Assets\\Scripts\\HoverSpin.cs",
+              "ViewState": "AgIAADkAAAAAAAAAAAAAADMAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-06T04:26:42.47Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "CoinSpawner.cs",
+              "DocumentMoniker": "C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\Assets\\Scripts\\CoinSpawner.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\CoinSpawner.cs",
+              "ToolTip": "C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\Assets\\Scripts\\CoinSpawner.cs",
+              "RelativeToolTip": "Assets\\Scripts\\CoinSpawner.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-06T04:16:49.711Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "CameraFollow.cs",
+              "DocumentMoniker": "C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\Assets\\Scripts\\CameraFollow.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\CameraFollow.cs",
+              "ToolTip": "C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\Assets\\Scripts\\CameraFollow.cs",
+              "RelativeToolTip": "Assets\\Scripts\\CameraFollow.cs",
+              "ViewState": "AgIAAF4AAAAAAAAAAAAiwIYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-23T01:26:39.626Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "PlayerMovement.cs",
+              "DocumentMoniker": "C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\Assets\\Scripts\\PlayerMovement.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\PlayerMovement.cs",
+              "ToolTip": "C:\\Users\\shins\\OneDrive\\Desktop\\GameDesign\\GameDesign_Project\\Assets\\Scripts\\PlayerMovement.cs",
+              "RelativeToolTip": "Assets\\Scripts\\PlayerMovement.cs",
+              "ViewState": "AgIAAGoBAAAAAAAAAAAiwJIBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-23T01:07:09.924Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
