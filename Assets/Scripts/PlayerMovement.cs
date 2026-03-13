@@ -9,17 +9,17 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     [Header("Movement")]
-    public float speed = 900f;          // ✅ from screenshot
-    public float sprintSpeed = 2000f;   // ✅ from screenshot
+    public float speed = 900f;
+    public float sprintSpeed = 2000f;
     public bool canMove = true;
 
     [Header("Sticky Ground Settings")]
-    public LayerMask groundMask = ~0;   // ✅ Everything
-    public float gravity = -3200f;      // ✅ from screenshot
-    public float groundedGravity = -80f;// ✅ from screenshot
-    public float stickMultiplier = 6f;  // ✅ from screenshot
-    public float snapDistance = 4f;     // ✅ from screenshot
-    public float maxSnapPull = 60f;     // ✅ from screenshot
+    public LayerMask groundMask = ~0;
+    public float gravity = -3200f;
+    public float groundedGravity = -80f;
+    public float stickMultiplier = 6f;
+    public float snapDistance = 4f;
+    public float maxSnapPull = 60f;
 
     [Header("Input Actions (.inputactions)")]
     public InputActionReference moveAction;
@@ -42,6 +42,13 @@ public class PlayerMovement : MonoBehaviour
     public bool rotateRoot = true;
     public float movementYawOffset = 0f;
     public float turnSpeed = 12f;
+
+    [Header("Movement Space")]
+    [Tooltip("OFF = stable world-relative WASD. ON = camera-relative movement.")]
+    public bool useCameraRelativeMovement = false;
+
+    [Tooltip("Optional camera transform for camera-relative movement.")]
+    public Transform cameraTransform;
 
     [Header("Stability")]
     public float inputDeadZone = 0.15f;
@@ -66,7 +73,6 @@ public class PlayerMovement : MonoBehaviour
     public bool enableSettingsHotkey = true;
     public bool logMissingOptionalSystems = false;
 
-    // ---- private ----
     private CharacterController controller;
     private float verticalVel;
     private float _currentYaw;
@@ -77,7 +83,6 @@ public class PlayerMovement : MonoBehaviour
     private readonly HashSet<int> _locks = new HashSet<int>();
     private bool _warnedInactiveController = false;
 
-    // -------- Reflection cache --------
     private bool _optionalCacheBuilt = false;
 
     private object _simpleDialogueInstance;
@@ -119,6 +124,9 @@ public class PlayerMovement : MonoBehaviour
     {
         controller = GetComponent<CharacterController>();
         if (controller != null) controller.minMoveDistance = 0f;
+
+        if (!cameraTransform && Camera.main != null)
+            cameraTransform = Camera.main.transform;
 
         if (!animator && visualRoot) animator = visualRoot.GetComponentInChildren<Animator>(true);
         if (!animator) animator = GetComponentInChildren<Animator>(true);
@@ -177,13 +185,7 @@ public class PlayerMovement : MonoBehaviour
         bool sprinting = (sprintAction != null) && sprintAction.action.IsPressed();
         float currentSpeed = sprinting ? sprintSpeed : speed;
 
-        Vector3 moveDir = new Vector3(mv.x, 0f, mv.y);
-
-        if (Mathf.Abs(movementYawOffset) > 0.001f)
-            moveDir = Quaternion.Euler(0f, movementYawOffset, 0f) * moveDir;
-
-        if (moveDir.sqrMagnitude > 1e-4f) moveDir.Normalize();
-
+        Vector3 moveDir = BuildMoveDirection(mv);
         Vector3 horiz = moveDir * currentSpeed;
 
         if (controller.isGrounded)
@@ -218,7 +220,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (planarSpeed > rotateDeadZone)
         {
-            float targetYaw = Mathf.Atan2(planar.x, planar.z) * Mathf.Rad2Deg;
+            float targetYaw = Mathf.Atan2(moveDir.x, moveDir.z) * Mathf.Rad2Deg;
             _currentYaw = Mathf.LerpAngle(_currentYaw, targetYaw, Mathf.Clamp01(turnSpeed * Time.deltaTime));
 
             if (rotateRoot)
@@ -231,6 +233,37 @@ public class PlayerMovement : MonoBehaviour
         if (planarSpeed < kIdleEpsilon) normalized = 0f;
 
         FeedAnimator(normalized, sprinting, controller.isGrounded);
+    }
+
+    private Vector3 BuildMoveDirection(Vector2 mv)
+    {
+        if (mv.sqrMagnitude < 0.0001f)
+            return Vector3.zero;
+
+        Vector3 moveDir;
+
+        // CAMERA RELATIVE MOVEMENT
+        if (cameraTransform != null)
+        {
+            Vector3 camForward = cameraTransform.forward;
+            Vector3 camRight = cameraTransform.right;
+
+            // remove vertical influence
+            camForward.y = 0f;
+            camRight.y = 0f;
+
+            camForward.Normalize();
+            camRight.Normalize();
+
+            moveDir = camForward * mv.y + camRight * mv.x;
+        }
+        else
+        {
+            // fallback if camera missing
+            moveDir = new Vector3(mv.x, 0f, mv.y);
+        }
+
+        return moveDir.normalized;
     }
 
     private bool EnsureControllerActive()

@@ -31,8 +31,39 @@ public class CoinCounter : MonoBehaviour
     [Tooltip("If LevelSystem is not found, fallback to just showing win UI.")]
     public bool fallbackToWinScreenIfNoLevelSystem = true;
 
+    // =========================
+    // ROBUSTNESS / SYNC
+    // =========================
+    [Header("Robust Sync")]
+    [Tooltip("How many frames to wait before the first recount. Helps when coins spawn/clear after load.")]
+    [Range(0, 60)] public int initialRecountDelayFrames = 6;
+
+    [Tooltip("Also do a few recount passes until the value stabilizes.")]
+    [Range(0, 20)] public int stabilizationPasses = 6;
+
+    [Tooltip("Extra realtime delay between stabilization passes (unscaled).")]
+    public float stabilizationPassDelayRealtime = 0.05f;
+
+    [Tooltip("If true, CoinCounter will keep polling the world count until you win (fixes rare stuck-at-1 cases).")]
+    public bool pollWorldCountUntilWin = true;
+
+    [Tooltip("Realtime seconds between polls (unscaled).")]
+    public float pollIntervalRealtime = 0.25f;
+
+    [Tooltip("If true, listens to sceneLoaded and reruns initial sync after reload.")]
+    public bool resyncOnSceneLoaded = true;
+
+    [Tooltip("Only count coins that are activeInHierarchy (recommended).")]
+    public bool countOnlyActiveCoins = true;
+
+    [Header("Debug")]
+    public bool verboseLogs = false;
+
     private int _coinsLeft = 0;
     private bool _won = false;
+
+    private Coroutine _syncRoutine;
+    private Coroutine _pollRoutine;
 
     private void Awake()
     {
@@ -42,22 +73,120 @@ public class CoinCounter : MonoBehaviour
             return;
         }
         Instance = this;
+    }
 
-        // If this object persists across scenes in your project, keep this:
-        // DontDestroyOnLoad(gameObject);
+    private void OnEnable()
+    {
+        if (resyncOnSceneLoaded)
+            SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnDisable()
+    {
+        if (resyncOnSceneLoaded)
+            SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
     private void Start()
     {
         if (youWinUIRoot) youWinUIRoot.SetActive(false);
 
-        // In case some coins already exist at scene start
-        RecountCoinsInWorld();
-        UpdateUI();
+        StartInitialSync();
 
-        CheckWinCondition();
+        if (pollWorldCountUntilWin)
+            StartPolling();
     }
 
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        // Scene reload happens when you advance/retry levels.
+        // Re-run sync because spawn systems run again.
+        _won = false;
+        if (youWinUIRoot) youWinUIRoot.SetActive(false);
+
+        StartInitialSync();
+
+        if (pollWorldCountUntilWin)
+            StartPolling();
+    }
+
+    private void StartInitialSync()
+    {
+        if (_syncRoutine != null) StopCoroutine(_syncRoutine);
+        _syncRoutine = StartCoroutine(InitialSyncRoutine());
+    }
+
+    private void StartPolling()
+    {
+        if (_pollRoutine != null) StopCoroutine(_pollRoutine);
+        _pollRoutine = StartCoroutine(PollRoutine());
+    }
+
+    private IEnumerator InitialSyncRoutine()
+    {
+        // wait a few frames so LevelSystem + spawners + enable/disable settle
+        for (int i = 0; i < initialRecountDelayFrames; i++)
+            yield return null;
+
+        // Stabilize: recount multiple times until count stops changing
+        int last = -999;
+        for (int pass = 0; pass < stabilizationPasses; pass++)
+        {
+            int now = CountCoinsInWorld();
+            _coinsLeft = now;
+            UpdateUI();
+
+            if (verboseLogs)
+                Debug.Log($"[CoinCounter] Sync pass {pass + 1}/{stabilizationPasses} -> {now}");
+
+            // if stable, break early
+            if (now == last) break;
+            last = now;
+
+            // small realtime delay (unscaled)
+            float t = 0f;
+            while (t < stabilizationPassDelayRealtime)
+            {
+                t += Time.unscaledDeltaTime;
+                yield return null;
+            }
+        }
+
+        CheckWinCondition();
+        _syncRoutine = null;
+    }
+
+    private IEnumerator PollRoutine()
+    {
+        while (!_won)
+        {
+            float t = 0f;
+            while (t < pollIntervalRealtime)
+            {
+                t += Time.unscaledDeltaTime;
+                yield return null;
+            }
+
+            int world = CountCoinsInWorld();
+
+            // If drift happened (stuck at 1, etc.), force-correct it
+            if (_coinsLeft != world)
+            {
+                if (verboseLogs)
+                    Debug.Log($"[CoinCounter] Drift fix: internal={_coinsLeft}, world={world}");
+
+                _coinsLeft = world;
+                UpdateUI();
+                CheckWinCondition();
+            }
+        }
+
+        _pollRoutine = null;
+    }
+
+    // =========================
+    // PUBLIC API (kept)
+    // =========================
     public void RegisterCoin()
     {
         if (_won) return;
@@ -72,7 +201,6 @@ public class CoinCounter : MonoBehaviour
 
         _coinsLeft = Mathf.Max(0, _coinsLeft - 1);
         UpdateUI();
-
         CheckWinCondition();
     }
 
@@ -80,10 +208,37 @@ public class CoinCounter : MonoBehaviour
     {
         if (_won) return;
 
-        _coinsLeft = FindObjectsOfType<CoinCollect>(true).Length;
+        _coinsLeft = CountCoinsInWorld();
         UpdateUI();
-
         CheckWinCondition();
+    }
+
+    // ✅ Hook this to the Retry button OnClick()
+    public void Retry()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    // =========================
+    // INTERNALS
+    // =========================
+    private int CountCoinsInWorld()
+    {
+        // FindObjectsOfType (no "true") ignores inactive objects automatically.
+        // We'll still filter by activeInHierarchy when countOnlyActiveCoins is true.
+        var coins = FindObjectsOfType<CoinCollect>();
+
+        if (!countOnlyActiveCoins)
+            return coins.Length;
+
+        int activeCount = 0;
+        for (int i = 0; i < coins.Length; i++)
+        {
+            if (coins[i] != null && coins[i].gameObject.activeInHierarchy)
+                activeCount++;
+        }
+        return activeCount;
     }
 
     private void CheckWinCondition()
@@ -99,11 +254,9 @@ public class CoinCounter : MonoBehaviour
 
     private void ShowWin()
     {
-        // Show UI (optional)
         if (youWinUIRoot) youWinUIRoot.SetActive(true);
         if (youWinText) youWinText.text = winMessage;
 
-        // For leveling, do NOT pause (LevelSystem will reload using realtime).
         if (pauseGameOnWin)
             Time.timeScale = 0f;
 
@@ -111,7 +264,6 @@ public class CoinCounter : MonoBehaviour
         {
             if (LevelSystem.Instance != null)
             {
-                // Ensure game isn't stuck paused (safe)
                 Time.timeScale = 1f;
                 LevelSystem.Instance.AdvanceLevelAndReload();
                 return;
@@ -119,23 +271,11 @@ public class CoinCounter : MonoBehaviour
 
             if (!fallbackToWinScreenIfNoLevelSystem)
             {
-                // If no LevelSystem, at least reload same scene (basic fallback)
                 Time.timeScale = 1f;
                 SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
                 return;
             }
         }
-
-        // Otherwise: stays on win screen
-    }
-
-    // ✅ Hook this to the Retry button OnClick()
-    public void Retry()
-    {
-        Time.timeScale = 1f;
-
-        // Reload current scene (retries current level; LevelSystem will re-apply spawn)
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     private void UpdateUI()

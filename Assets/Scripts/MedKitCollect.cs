@@ -8,23 +8,33 @@ public class MedKitCollect : MonoBehaviour
 
     [Header("Heal")]
     [Min(1)] public int healHearts = 2;
-
-    [Tooltip("If true, medkit won't be consumed when player is already full hearts.")]
     public bool requireMissingHearts = true;
 
     [Header("SFX")]
     public AudioClip collectClip;
     [Range(0f, 1f)] public float volume = 0.9f;
 
-    [Header("Destroy")]
-    public bool destroyImmediately = true;
+    [Header("Collect VFX")]
+    [Tooltip("Assign a VFX object that is a CHILD of this medkit.")]
+    public GameObject collectVfxObject;
+
+    [Tooltip("How long before the medkit object is destroyed.")]
+    public float destroyDelay = 2f;
 
     private bool _collected = false;
 
-    private void Reset()
+    private Collider _col;
+    private Renderer[] _renderers;
+
+    void Awake()
     {
-        var col = GetComponent<Collider>();
-        if (col) col.isTrigger = true;
+        _col = GetComponent<Collider>();
+        _renderers = GetComponentsInChildren<Renderer>(true);
+
+        if (_col) _col.isTrigger = true;
+
+        if (collectVfxObject)
+            collectVfxObject.SetActive(false);
     }
 
     private void OnTriggerEnter(Collider other)
@@ -39,19 +49,39 @@ public class MedKitCollect : MonoBehaviour
             return;
 
         bool healed = health.Heal(healHearts);
-
-        // If for some reason it didn't heal (already full), don't consume (if requireMissingHearts is off, you can still choose)
         if (!healed && requireMissingHearts)
             return;
 
         _collected = true;
 
+        PlayCollectEffect();
+
         if (collectClip && SfxPlayer.Instance != null)
             SfxPlayer.Instance.PlayOneShot(collectClip, volume);
+    }
 
-        if (destroyImmediately)
-            Destroy(gameObject);
-        else
-            gameObject.SetActive(false);
+    void PlayCollectEffect()
+    {
+        if (_col) _col.enabled = false;
+
+        // Hide medkit visuals
+        foreach (var r in _renderers)
+            r.enabled = false;
+
+        // Activate VFX
+        if (collectVfxObject)
+        {
+            collectVfxObject.SetActive(true);
+
+            ParticleSystem[] systems = collectVfxObject.GetComponentsInChildren<ParticleSystem>(true);
+
+            foreach (ParticleSystem ps in systems)
+            {
+                ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                ps.Play(true);
+            }
+        }
+
+        Destroy(gameObject, destroyDelay);
     }
 }

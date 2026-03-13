@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine.SceneManagement;
 
 public class NPCRoamChase_NoNavmesh : MonoBehaviour
 {
@@ -92,6 +93,48 @@ public class NPCRoamChase_NoNavmesh : MonoBehaviour
     [Tooltip("If true, when the current clip ends, it will pick another random clip from the active state and play it.")]
     public bool autoCycleWhenClipEnds = false;
 
+    // ===================== NEW: ALWAYS ACTIVE VFX =====================
+    [Header("Always Active VFX")]
+    [Tooltip("Looping VFX prefab to attach to this NPC and keep active all the time.")]
+    public GameObject alwaysActiveVfxPrefab;
+
+    [Tooltip("Optional custom parent for the VFX. If null, this NPC transform is used.")]
+    public Transform alwaysActiveVfxParent;
+
+    [Tooltip("Local position offset of the spawned VFX.")]
+    public Vector3 alwaysActiveVfxLocalPosition = Vector3.zero;
+
+    [Tooltip("Local rotation offset of the spawned VFX.")]
+    public Vector3 alwaysActiveVfxLocalRotation = Vector3.zero;
+
+    [Tooltip("Local scale of the spawned VFX.")]
+    public Vector3 alwaysActiveVfxLocalScale = Vector3.one;
+
+    [Tooltip("If true, the VFX object will be removed when this NPC is disabled/destroyed.")]
+    public bool destroyVfxOnDisable = true;
+
+    [Tooltip("If true, tries to auto-play any ParticleSystem components found in the VFX root and children.")]
+    public bool autoPlayAttachedVfx = true;
+
+    // ===================== NEW: LEVEL FILTER =====================
+    [Header("Level Filter")]
+    [Tooltip("If enabled, this NPC only exists on specified levels.")]
+    public bool useLevelFilter = true;
+
+    [Tooltip("Levels where this NPC is allowed to appear. Example: 1,2,3 or 2,3 or just 3.")]
+    public List<int> allowedLevels = new List<int>() { 1 };
+
+    [Tooltip("If true, NPC will be disabled when level is not allowed. If false, NPC will be destroyed.")]
+    public bool disableInsteadOfDestroy = true;
+
+    [Tooltip("If true, listens to sceneLoaded so it re-checks level after LevelSystem reloads.")]
+    public bool recheckOnSceneLoaded = true;
+
+    [Tooltip("Optional: wait a few frames before gating so LevelSystem has time to set CurrentLevel.")]
+    [Range(0, 30)] public int gateDelayFrames = 2;
+
+    private bool _gatedOff = false;
+
     private enum SfxState { None, Default, Chase }
     private SfxState _sfxState = SfxState.None;
     private Coroutine _sfxFadeCo;
@@ -115,6 +158,9 @@ public class NPCRoamChase_NoNavmesh : MonoBehaviour
 
     private float eyeLocalYawOffset = 0f;
 
+    // runtime VFX
+    private GameObject _alwaysActiveVfxInstance;
+
     void Awake()
     {
         cc = GetComponent<CharacterController>();
@@ -123,8 +169,77 @@ public class NPCRoamChase_NoNavmesh : MonoBehaviour
             sfxSource = GetComponent<AudioSource>();
     }
 
+    private void OnEnable()
+    {
+        if (recheckOnSceneLoaded)
+            SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnDisable()
+    {
+        if (recheckOnSceneLoaded)
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+
+        if (destroyVfxOnDisable)
+            DestroyAlwaysActiveVfx();
+    }
+
+    private void OnDestroy()
+    {
+        if (destroyVfxOnDisable)
+            DestroyAlwaysActiveVfx();
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        // LevelSystem reloads the same scene -> re-apply gating each load
+        StartCoroutine(GateByLevelRoutine());
+    }
+
     void Start()
     {
+        StartCoroutine(GateByLevelRoutine());
+    }
+
+    private IEnumerator GateByLevelRoutine()
+    {
+        // Wait a couple frames so LevelSystem has time to initialize CurrentLevel
+        for (int i = 0; i < gateDelayFrames; i++)
+            yield return null;
+
+        if (!IsAllowedOnCurrentLevel())
+        {
+            _gatedOff = true;
+
+            // Stop audio if playing
+            if (sfxSource && sfxSource.isPlaying)
+                sfxSource.Stop();
+
+            // Disable FOV runtime object if it exists
+            if (fovObj) fovObj.SetActive(false);
+
+            // Disable VFX runtime object if it exists
+            if (_alwaysActiveVfxInstance) _alwaysActiveVfxInstance.SetActive(false);
+
+            if (disableInsteadOfDestroy)
+            {
+                gameObject.SetActive(false);
+            }
+            else
+            {
+                Destroy(gameObject);
+            }
+            yield break;
+        }
+
+        // If allowed, continue normal startup (but only once)
+        if (_gatedOff)
+        {
+            // If somehow re-enabled later, reset gating flag
+            _gatedOff = false;
+        }
+
+        // Normal init (safe to run even if it runs again after reload)
         if (!player)
         {
             var p = GameObject.FindGameObjectWithTag(playerTag);
@@ -139,11 +254,28 @@ public class NPCRoamChase_NoNavmesh : MonoBehaviour
         if (showFOVInGame)
             EnsureFovRuntime();
 
+        EnsureAlwaysActiveVfx();
+
         UpdateSfxState(force: true);
+    }
+
+    private bool IsAllowedOnCurrentLevel()
+    {
+        if (!useLevelFilter) return true;
+
+        if (allowedLevels == null || allowedLevels.Count == 0)
+            return false;
+
+        int lvl = 1;
+        if (LevelSystem.Instance != null)
+            lvl = Mathf.Max(1, LevelSystem.Instance.CurrentLevel);
+
+        return allowedLevels.Contains(lvl);
     }
 
     void Update()
     {
+        if (_gatedOff) return;
         if (!player) return;
 
         bool canSee = CanSeePlayer();
@@ -331,7 +463,6 @@ public class NPCRoamChase_NoNavmesh : MonoBehaviour
         {
             case SfxState.None:
                 {
-                    // ✅ ALWAYS fade out when leaving range (if we were playing)
                     float fade = outOfRangeFadeOut > 0f ? outOfRangeFadeOut : sfxSwitchFade;
 
                     if (fade > 0f && sfxSource.isPlaying)
@@ -376,7 +507,6 @@ public class NPCRoamChase_NoNavmesh : MonoBehaviour
     {
         if (!sfxSource || clip == null) return;
 
-        // If already playing same clip, just enforce settings
         if (sfxSource.isPlaying && sfxSource.clip == clip)
         {
             sfxSource.volume = volume;
@@ -384,7 +514,6 @@ public class NPCRoamChase_NoNavmesh : MonoBehaviour
             return;
         }
 
-        // Fade swap if desired
         if (sfxSwitchFade > 0f && sfxSource.isPlaying)
         {
             _sfxFadeCo = StartCoroutine(FadeSwap(clip, volume, sfxSwitchFade, !autoCycleWhenClipEnds));
@@ -473,7 +602,7 @@ public class NPCRoamChase_NoNavmesh : MonoBehaviour
         }
 
         sfxSource.Stop();
-        sfxSource.volume = startVol; // restore for next play
+        sfxSource.volume = startVol;
     }
 
     IEnumerator FadeSwap(AudioClip newClip, float newVol, float fadeTime, bool loopAfterSwap)
@@ -559,12 +688,12 @@ public class NPCRoamChase_NoNavmesh : MonoBehaviour
             verts[i + 1] = new Vector3(x, fovYOffset, z);
         }
 
-        int t = 0;
+        int ti = 0;
         for (int i = 0; i < steps; i++)
         {
-            tris[t++] = 0;
-            tris[t++] = i + 1;
-            tris[t++] = i + 2;
+            tris[ti++] = 0;
+            tris[ti++] = i + 1;
+            tris[ti++] = i + 2;
         }
 
         fovMesh.Clear();
@@ -577,6 +706,49 @@ public class NPCRoamChase_NoNavmesh : MonoBehaviour
             fovMR.material.color = chasing
                 ? new Color(1f, 0f, 0f, 0.35f)
                 : new Color(0f, 1f, 1f, 0.25f);
+        }
+    }
+
+    // ===================== ALWAYS ACTIVE VFX HELPERS =====================
+    void EnsureAlwaysActiveVfx()
+    {
+        if (_alwaysActiveVfxInstance != null) return;
+        if (alwaysActiveVfxPrefab == null) return;
+
+        Transform parentToUse = alwaysActiveVfxParent != null ? alwaysActiveVfxParent : transform;
+
+        _alwaysActiveVfxInstance = Instantiate(alwaysActiveVfxPrefab, parentToUse);
+        _alwaysActiveVfxInstance.name = alwaysActiveVfxPrefab.name + "_Attached";
+
+        Transform t = _alwaysActiveVfxInstance.transform;
+        t.localPosition = alwaysActiveVfxLocalPosition;
+        t.localRotation = Quaternion.Euler(alwaysActiveVfxLocalRotation);
+        t.localScale = alwaysActiveVfxLocalScale;
+
+        _alwaysActiveVfxInstance.SetActive(true);
+
+        if (autoPlayAttachedVfx)
+            PlayAllParticleSystems(_alwaysActiveVfxInstance);
+    }
+
+    void DestroyAlwaysActiveVfx()
+    {
+        if (_alwaysActiveVfxInstance == null) return;
+
+        Destroy(_alwaysActiveVfxInstance);
+        _alwaysActiveVfxInstance = null;
+    }
+
+    void PlayAllParticleSystems(GameObject root)
+    {
+        if (root == null) return;
+
+        ParticleSystem[] systems = root.GetComponentsInChildren<ParticleSystem>(true);
+        for (int i = 0; i < systems.Length; i++)
+        {
+            if (systems[i] == null) continue;
+            systems[i].gameObject.SetActive(true);
+            systems[i].Play(true);
         }
     }
 }
